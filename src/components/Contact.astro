@@ -1,0 +1,143 @@
+---
+const contact = {
+  email: 'contacto@anyeloguerrero.com',
+  phone: '+57 310 737 3634',
+  phoneLabel: '+57 310 737 3634',
+  hours: 'Lun – Vie · 9:00 a 18:00',
+};
+---
+
+<section class="section" id="contacto">
+  <div class="container contact">
+    <div class="contact__inner">
+      <div class="contact__content">
+        <h2>Hablemos de tu contabilidad</h2>
+        <p class="lead">
+          Cuéntame tu situación y te propongo cómo puedo ayudarte. La primera consulta
+          es sin costo y sin compromiso.
+        </p>
+        <div class="contact__list">
+          <a href={`mailto:${contact.email}`}>
+            <span>Email</span>
+            <strong>{contact.email}</strong>
+          </a>
+          <a href={`tel:${contact.phone}`}>
+            <span>Teléfono / WhatsApp</span>
+            <strong>{contact.phoneLabel}</strong>
+          </a>
+          <div>
+            <span>Horario de atención</span>
+            <strong>{contact.hours}</strong>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact__form" name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contacto" />
+        <p class="hidden" hidden>
+          <label>No llenar este campo <input name="bot-field" /></label>
+        </p>
+        <label>
+          Nombre completo
+          <input type="text" name="nombre" placeholder="Tu nombre" required />
+        </label>
+        <label>
+          Email
+          <input type="email" name="email" placeholder="tucorreo@ejemplo.com" required />
+        </label>
+        <label>
+          ¿Qué necesitas?
+          <textarea name="mensaje" rows="4" placeholder="Cuéntame brevemente tu caso..." required></textarea>
+        </label>
+        <button type="submit" class="btn btn--primary">Enviar mensaje</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background:
+      radial-gradient(700px 400px at 100% 0%, rgba(14, 124, 107, 0.18), transparent 55%),
+      linear-gradient(150deg, var(--navy), #0b1a30);
+    color: #fff;
+    border-radius: var(--radius-lg);
+    padding: clamp(2rem, 5vw, 3.5rem);
+  }
+  .contact__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+  .contact__content .lead {
+    color: #b3c3d4;
+  }
+  .contact__list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+  .contact__list a,
+  .contact__list div {
+    display: block;
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .contact__list span {
+    display: block;
+    font-size: 0.8rem;
+    color: #9fb4cb;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .contact__list strong {
+    font-weight: 700;
+    word-break: break-word;
+  }
+
+  .contact__form {
+    display: grid;
+    gap: 1rem;
+    background: var(--white);
+    color: var(--ink);
+    padding: 1.8rem;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .contact__form label {
+    display: grid;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .contact__form input,
+  .contact__form textarea {
+    font: inherit;
+    padding: 0.75rem 0.9rem;
+    border-radius: 10px;
+    border: 1.5px solid var(--line);
+    background: var(--paper);
+    width: 100%;
+    resize: vertical;
+  }
+  .contact__form input:focus,
+  .contact__form textarea:focus {
+    outline: none;
+    border-color: var(--teal);
+    background: #fff;
+  }
+  .contact__form .btn {
+    justify-self: start;
+  }
+  .hidden {
+    display: none;
+  }
+  @media (max-width: 860px) {
+    .contact__inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

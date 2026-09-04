@@ -1,0 +1,215 @@
+---
+const stats = [
+  { value: '12+', label: 'Años de experiencia' },
+  { value: '300+', label: 'Empresas asesoradas' },
+  { value: '98%', label: 'Clientes que renuevan' },
+  { value: '100%', label: 'Puntualidad fiscal' },
+];
+---
+
+<section class="hero" id="inicio">
+  <div class="container hero__grid">
+    <div class="hero__content">
+      <span class="hero__badge">Contador Público Colegiado</span>
+      <h1>Anyelo Guerrero Ortiz</h1>
+      <p class="hero__role">Tranquilidad contable, fiscal y financiera para tu negocio.</p>
+      <p class="hero__lead">
+        Acompaño a empresas y emprendedores para que cumplan sus obligaciones, tomen
+        decisiones con datos claros y hagan crecer su operación sin sorpresas.
+      </p>
+      <div class="hero__actions">
+        <a href="#contacto" class="btn btn--primary">Agenda tu asesoría</a>
+        <a href="#servicios" class="btn btn--ghost">Ver servicios</a>
+      </div>
+      <p class="hero__note">Respuesta en menos de 24 horas · Primera consulta sin costo</p>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <div class="card card--big">
+        <div class="card__head">
+          <span class="brand__mark">AGO</span>
+          <div>
+            <p class="card__name">Anyelo Guerrero Ortiz</p>
+            <p class="card__sub">Contador Público</p>
+          </div>
+        </div>
+        <div class="card__metrics">
+          <div class="metric"><span class="metric__v">+24%</span><span class="metric__l">Ahorro fiscal</span></div>
+          <div class="metric"><span class="metric__v">17</span><span class="metric__l">Declaraciones al día</span></div>
+          <div class="metric"><span class="metric__v">5.0</span><span class="metric__l">Valoración clientes</span></div>
+        </div>
+        <div class="card__bar">
+          <div class="card__bar-fill"></div>
+          <span>Balance en orden ✓</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="container stats__grid">
+      {stats.map((s) => (
+        <div class="stat">
+          <strong>{s.value}</strong>
+          <span>{s.label}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(14, 124, 107, 0.16), transparent 60%),
+      radial-gradient(700px 400px at -10% 20%, rgba(200, 162, 74, 0.12), transparent 55%),
+      var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+  .hero__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    padding-block: clamp(3.5rem, 7vw, 6rem) 3rem;
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+  .hero__badge {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    color: var(--teal);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .hero__role {
+    font-size: clamp(1.15rem, 2vw, 1.4rem);
+    font-weight: 700;
+    color: var(--teal-strong);
+    margin-bottom: 0.75rem;
+  }
+  .hero__lead {
+    color: var(--muted);
+    font-size: 1.08rem;
+    max-width: 52ch;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-top: 1.6rem;
+  }
+  .hero__note {
+    margin-top: 1.4rem;
+    font-size: 0.85rem;
+    color: var(--muted-2);
+    font-weight: 600;
+  }
+
+  .hero__visual {
+    display: grid;
+    place-items: center;
+  }
+  .card--big {
+    width: min(400px, 100%);
+    background: linear-gradient(160deg, var(--navy), #0c1c33);
+    color: #fff;
+    padding: 1.6rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+  }
+  .card__head {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+  }
+  .card__name {
+    margin: 0;
+    font-weight: 700;
+  }
+  .card__sub {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #9fb4cb;
+  }
+  .card__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-block: 1.4rem;
+  }
+  .metric {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 0.8rem;
+    text-align: center;
+  }
+  .metric__v {
+    display: block;
+    font-weight: 800;
+    font-size: 1.2rem;
+    color: var(--gold-soft);
+  }
+  .metric__l {
+    font-size: 0.72rem;
+    color: #9fb4cb;
+  }
+  .card__bar {
+    position: relative;
+    overflow: hidden;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding-inline: 0.9rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .card__bar-fill {
+    position: absolute;
+    inset: 0;
+    width: 86%;
+    background: linear-gradient(90deg, var(--teal), var(--gold));
+    z-index: 0;
+  }
+  .card__bar span {
+    position: relative;
+    z-index: 1;
+  }
+
+  .stats {
+    padding-block: 0 2.5rem;
+  }
+  .stats__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .stat strong {
+    display: block;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .stat span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .hero__grid {
+      grid-template-columns: 1fr;
+    }
+    .stats__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>

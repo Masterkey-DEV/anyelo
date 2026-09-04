@@ -1,0 +1,71 @@
+---
+const year = new Date().getFullYear();
+const nav = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+  { href: '#proceso', label: 'Proceso' },
+  { href: '#contacto', label: 'Contacto' },
+];
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="brand__mark">AGO</span>
+      <p>
+        <strong>Anyelo Guerrero Ortiz</strong><br />
+        Contador Público.
+      </p>
+    </div>
+    <nav class="footer__links" aria-label="Enlaces del pie">
+      {nav.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <p class="footer__copy">
+      © {year} Anyelo Guerrero Ortiz · Contador Público. Todos los derechos reservados.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: #c6d2dd;
+    padding-block: 3rem;
+  }
+  .footer__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .footer__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .footer__brand p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .footer__brand strong {
+    color: #fff;
+  }
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem;
+    font-weight: 600;
+  }
+  .footer__links a:hover {
+    color: var(--gold-soft);
+  }
+  .footer__copy {
+    width: 100%;
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: #7f8b95;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.4rem;
+  }
+</style>

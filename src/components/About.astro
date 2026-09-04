@@ -1,0 +1,111 @@
+---
+const bullets = [
+  'Contabilidad sólida y en orden durante todo el año.',
+  'Planificación para no pagar de más en impuestos.',
+  'Reportes claros para decidir con confianza.',
+  'Comunicación cercana y respuestas oportunas.',
+];
+---
+
+<section class="section section--muted" id="sobre-mi">
+  <div class="container about">
+    <div class="about__visual">
+      <div class="avatar">
+        <span>A</span>
+        <span>G</span>
+        <span>O</span>
+      </div>
+    </div>
+
+    <div class="about__content">
+      <span class="eyebrow">Sobre mí</span>
+      <h2>Anyelo Guerrero Ortiz</h2>
+      <h4>Contador Público · Asesor contable y tributario</h4>
+      <p>
+        Soy Contador Público con experiencia asesorando a pequeñas y medianas empresas,
+        así como a emprendedores que quieren crecer con bases financieras sólidas.
+        Mi objetivo es que la contabilidad deje de ser una preocupación y se convierta
+        en una herramienta para tomar mejores decisiones.
+      </p>
+      <ul class="about__list">
+        {bullets.map((b) => <li>{b}</li>)}
+      </ul>
+      <a href="#contacto" class="btn btn--primary">Hablemos de tu caso</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .about__visual {
+    display: grid;
+    place-items: center;
+  }
+  .avatar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    aspect-ratio: 1;
+    width: min(320px, 80%);
+  }
+  .avatar span {
+    display: grid;
+    place-items: center;
+    border-radius: var(--radius);
+    font-weight: 800;
+    font-size: clamp(2rem, 6vw, 3.4rem);
+    color: #fff;
+    background: linear-gradient(135deg, var(--navy), var(--teal));
+    box-shadow: var(--shadow-soft);
+  }
+  .avatar span:nth-child(2) {
+    background: linear-gradient(135deg, var(--teal), var(--gold));
+  }
+  .avatar span:nth-child(3) {
+    background: linear-gradient(135deg, var(--gold), var(--navy));
+  }
+  .about__content h4 {
+    color: var(--teal-strong);
+    margin-bottom: 1rem;
+    font-weight: 700;
+  }
+  .about__content p {
+    color: var(--muted);
+  }
+  .about__list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 1.6rem;
+    display: grid;
+    gap: 0.7rem;
+  }
+  .about__list li {
+    position: relative;
+    padding-left: 1.8rem;
+    font-weight: 500;
+  }
+  .about__list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.3rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: inset 0 0 0 4px var(--white);
+  }
+  @media (max-width: 860px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .about__visual {
+      order: 2;
+    }
+  }
+</style>

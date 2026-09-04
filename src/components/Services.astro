@@ -1,0 +1,105 @@
+---
+const services = [
+  {
+    title: 'Asesoría contable',
+    desc: 'Contabilidad ordenada y al día para que tu operación refleje fielmente tu situación financiera.',
+    icon: 'book',
+  },
+  {
+    title: 'Impuestos y declaraciones',
+    desc: 'Declaraciones mensuales y anuales, cálculo de impuestos y presentación en términos y sin errores.',
+    icon: 'tax',
+  },
+  {
+    title: 'Nómina y laboral',
+    desc: 'Cálculo de salarios, prestaciones, seguridad social y cumplimiento normativo laboral.',
+    icon: 'users',
+  },
+  {
+    title: 'Auditoría y revisión',
+    desc: 'Revisión de estados financieros y controles para detectar riesgos y oportunidades de mejora.',
+    icon: 'audit',
+  },
+  {
+    title: 'Constitución de empresas',
+    desc: 'Acompañamiento en la creación y formalización de tu empresa, desde el inicio con el pie derecho.',
+    icon: 'build',
+  },
+  {
+    title: 'Planeación tributaria',
+    desc: 'Estrategia fiscal diseñada a la medida para optimizar legalmente tu carga impositiva.',
+    icon: 'chart',
+  },
+];
+
+const icons: Record<string, string> = {
+  book: 'M4 6h16M4 10h16M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM9 15l2 2 4-5',
+  tax: 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM8 10h8M8 14h5',
+  users: 'M17 20a5 5 0 0 0-10 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z',
+  audit: 'M9 12l2 2 4-5M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z',
+  build: 'M3 21h18M5 21V7l7-4 7 4v14M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01',
+  chart: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+};
+---
+
+<section class="section" id="servicios">
+  <div class="container">
+    <div class="section__head center">
+      <span class="eyebrow">Servicios</span>
+      <h2>Todo lo que tu empresa necesita en materia contable</h2>
+      <p class="lead">Un solo aliado para mantener tus finanzas claras, al día y en regla.</p>
+    </div>
+
+    <div class="grid grid--3">
+      {services.map((s) => (
+        <article class="service">
+          <div class="service__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d={icons[s.icon]} />
+            </svg>
+          </div>
+          <h3>{s.title}</h3>
+          <p>{s.desc}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .service {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    box-shadow: var(--shadow-soft);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .service:hover {
+    transform: translateY(-5px);
+    border-color: transparent;
+    box-shadow: var(--shadow);
+  }
+  .service__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--teal), var(--teal-strong));
+    color: #fff;
+    margin-bottom: 1.1rem;
+  }
+  .service__icon svg {
+    width: 26px;
+    height: 26px;
+  }
+  .service h3 {
+    margin-bottom: 0.5rem;
+  }
+  .service p {
+    color: var(--muted);
+    margin: 0;
+    font-size: 0.98rem;
+  }
+</style>

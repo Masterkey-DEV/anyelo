@@ -1,0 +1,97 @@
+---
+const testimonials = [
+  {
+    quote:
+      'Por fin tengo mi contabilidad al día y sin preocupaciones. Las declaraciones salen a tiempo y siempre aclaran mis dudas.',
+    name: 'María López',
+    role: 'Dueña de restaurante',
+  },
+  {
+    quote:
+      'Con la planeación tributaria pude reducir legalmente lo que pagaba en impuestos. Trabajo serio y de total confianza.',
+    name: 'Carlos Ramírez',
+    role: 'Importador',
+  },
+  {
+    quote:
+      'Nos acompañó en la constitución de la empresa y en los primeros años de crecimiento. Un contador que sí se pone en tu lugar.',
+    name: 'Andrea Torres',
+    role: 'Fundadora de startup',
+  },
+];
+---
+
+<section class="section section--muted" id="testimonios">
+  <div class="container">
+    <div class="section__head center">
+      <span class="eyebrow">Clientes</span>
+      <h2>Lo que dicen quienes confían en mí</h2>
+    </div>
+
+    <div class="grid grid--3">
+      {testimonials.map((t) => (
+        <figure class="testimonial">
+          <div class="testimonial__stars" aria-label="5 estrellas">
+            ★★★★★
+          </div>
+          <blockquote>“{t.quote}”</blockquote>
+          <figcaption>
+            <span class="testimonial__avatar">{t.name.charAt(0)}</span>
+            <div>
+              <strong>{t.name}</strong>
+              <span>{t.role}</span>
+            </div>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .testimonial {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    margin: 0;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .testimonial__stars {
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-size: 1rem;
+  }
+  blockquote {
+    margin: 0;
+    color: var(--ink);
+    line-height: 1.6;
+    flex: 1;
+  }
+  figcaption {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .testimonial__avatar {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--navy));
+    color: #fff;
+    font-weight: 800;
+  }
+  figcaption strong {
+    display: block;
+    font-weight: 700;
+  }
+  figcaption span:not(.testimonial__avatar) {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
